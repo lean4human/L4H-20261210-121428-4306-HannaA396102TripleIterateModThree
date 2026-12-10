@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-121428-4306-HannaA396102TripleIterateModThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be the formal power series over $\\mathbb{Z}$ with $a(1)=1$ satisfying\n\n$$ A(A(A(x)))=(1+x)\\,A(A(x)). $$\n\nProve that $a(n)\\equiv 1\\pmod{3}$ for every integer $n\\ge 1$.",
+          "title": "Hanna’s OEIS A396102 conjecture modulo 3",
+          "value": "The conjecture determines every coefficient of $A(x)$ modulo $3$. Equivalently, the reduced series is $x/(1-x)$."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n$ 是整数系数形式幂级数，满足 $a(1)=1$ 以及\n\n$$ A(A(A(x)))=(1+x)\\,A(A(x)). $$\n\n证明对每个整数 $n\\ge 1$，都有 $a(n)\\equiv 1\\pmod{3}$。",
+          "title": "Hanna 的 OEIS A396102 模 3 同余猜想",
+          "value": "该猜想确定了 $A(x)$ 的所有系数模 $3$ 的值。等价地，模 $3$ 约化后的级数是 $x/(1-x)$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A396102, COMMENTS, “Conjecture: a(n) == 1 (mod 3) for n >= 1.” FORMULA (1) gives the defining identity. OFFSET and EXAMPLE give the starting index and the leading term x.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed the congruence in OEIS A396102. TrureTuring’s cited Lean development establishes the normalized generating series and proves the congruence for every positive index.",
+        "revision": "7b594d2aebce0779e4aaa9317d545d053a385fca",
+        "sha256": "bfa3c8554bfdec3818535ded0a39b50b110f52124f72fdd63d4f01eeeec3dbd0"
+      },
+      "state": "preparing",
+      "target_digest": "c2d461443951220a97cec73f646f594dec6c673fbb91e0516d544c1486513db3"
+    }
+  }
 }
