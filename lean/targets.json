@@ -24,6 +24,30 @@
           "value": "该猜想确定了 $A(x)$ 的所有系数模 $3$ 的值。等价地，模 $3$ 约化后的级数是 $x/(1-x)$。"
         }
       },
+      "review": {
+        "boundary_cases": "The degree-zero coefficient is zero and outside the congruence, while degree one is included and has coefficient one. Formal substitution by A uses its zero constant term.",
+        "correspondence": {
+          "conclusion": "The frozen target asserts the same positive conjecture, with remainder one modulo three for each positive coefficient index and with integer-valued coefficients.",
+          "correspondence": "An integer n ≥ 1 is a natural number with 1 ≤ n. Integer remainder one is the source congruence. Fixed existence and uniqueness identify the universally bound normalized A with the OEIS series.",
+          "definitions": "A is an ordinary formal power series over the integers, a(n) is its degree-n coefficient, and x is the indeterminate X. The recursive helper composes with A from X.",
+          "hypotheses": "The source expansion has constant coefficient zero and linear coefficient one. The remaining premise is the equality of the third compositional iterate with the product of 1+x and the second iterate.",
+          "reviewer": "site-review-GR1EfqY26ssKyOdvzzyY3NhGwZzavQkrbW1AM9glR1A",
+          "scope": "This is the single conjecture in the archived OEIS entry. FORMULA (2) through (6), the inverse series, and the comparison with A067145 are stated relationships. The fixed TrureTuring proof is credited separately.",
+          "source_statement": "Paul D. Hanna’s OEIS A396102 COMMENTS line 202 asks for residue one modulo three at every positive index. FORMULA (1) gives the defining identity, and OFFSET and EXAMPLE fix the starting degree and normalization."
+        },
+        "dependencies": "The frozen target uses Mathlib power-series substitution. The fixed TrureTuring generating_equation and generating_unique support the source interpretation, and the candidate proof cites hanna_conjecture.",
+        "domains": "The series ring is ℤ[[x]], the coefficients are integers, and the index runs through the positive integers represented by natural numbers with a lower bound of one.",
+        "evidence": {
+          "audit_sha256": "eb4627d4a9cae96136510797b7fe67b6ae398cc165ba73cc28fcca96436e30a3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "636386a28643c907e6fa121caf64786f6e56d846fc7e0f4069bd8ccf7efeff59"
+        },
+        "nonvacuity": "The fixed generating_equation gives a concrete integer formal series satisfying all three premises, and fixed generating_unique makes it the only such series. The admissible index range contains one.",
+        "preparer": "site-publication-7b594d2aebce0779e4aaa9317d545d053a385fca",
+        "reviewer": "site-review-GR1EfqY26ssKyOdvzzyY3NhGwZzavQkrbW1AM9glR1A",
+        "source_sha256": "bfa3c8554bfdec3818535ded0a39b50b110f52124f72fdd63d4f01eeeec3dbd0",
+        "target_digest": "c2d461443951220a97cec73f646f594dec6c673fbb91e0516d544c1486513db3"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "7b594d2aebce0779e4aaa9317d545d053a385fca",
         "sha256": "bfa3c8554bfdec3818535ded0a39b50b110f52124f72fdd63d4f01eeeec3dbd0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c2d461443951220a97cec73f646f594dec6c673fbb91e0516d544c1486513db3"
     }
   }
