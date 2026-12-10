@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be the formal power series over $\\mathbb{Z}$",
+      "id": "integer-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The series has zero constant term and linear coefficient $1$.",
+      "id": "normalization",
+      "lean_fragment": "constantCoeff A = 0 →\n    coeff 1 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Nested parentheses denote formal composition,",
+      "id": "composition",
+      "lean_fragment": "| 0 => X\n  | j + 1 => (hannaA396102Iterate A j).subst A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$ A(A(A(x)))=(1+x)\\,A(A(x)). $$",
+      "id": "triple-iterate-identity",
+      "lean_fragment": "hannaA396102Iterate A 3 = (1 + X) * hannaA396102Iterate A 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $a(n)\\equiv 1\\pmod{3}$ for every integer $n\\ge 1$.",
+      "id": "positive-index-congruence",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → coeff n A % 3 = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7b594d2aebce0779e4aaa9317d545d053a385fca",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the defining identity and normalization as explicit premises and asks for the coefficient congruence at every positive index.",
+      "credit": "Paul D. Hanna proposed the conjecture in OEIS A396102 on 6 June 2026. TrureTuring’s fixed development separately gives existence, uniqueness and the full proof.",
+      "motivation": "The triple-composition identity defines a signed integer sequence, and Hanna observed a common residue modulo three across its positive-degree coefficients.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be the formal power series over $\\mathbb{Z}$ with $a(1)=1$ satisfying\n\n$$ A(A(A(x)))=(1+x)\\,A(A(x)). $$\n\nProve that $a(n)\\equiv 1\\pmod{3}$ for every integer $n\\ge 1$.",
+      "title": "Hanna’s OEIS A396102 conjecture modulo 3"
+    },
+    "zh": {
+      "contribution": "Lean 目标显式写出常数项、一次项和复合方程，对满足这些条件的级数逐一断言所有正次数的系数同余。",
+      "credit": "Paul D. Hanna 于 2026 年 6 月 6 日在 OEIS A396102 提出猜想。所引 TrureTuring 固定提交给出规范化级数的存在性、唯一性与完整证明。",
+      "motivation": "三次复合方程定义了一个含正负项的整数数列。Hanna 猜想生成级数的每个正次数系数模三都余一。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n$ 是整数系数形式幂级数，满足 $a(1)=1$ 以及\n\n$$ A(A(A(x)))=(1+x)\\,A(A(x)). $$\n\n证明对每个整数 $n\\ge 1$，都有 $a(n)\\equiv 1\\pmod{3}$。",
+      "title": "Hanna 的 OEIS A396102 模 3 同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121428-4306-HannaA396102TripleIterateModThree",
+  "review_scope": {
+    "boundary_cases": "The degree-zero coefficient is zero and outside the congruence, while degree one is included and has coefficient one. Formal substitution by A uses its zero constant term.",
+    "correspondence": {
+      "conclusion": "The frozen target asserts the same positive conjecture, with remainder one modulo three for each positive coefficient index and with integer-valued coefficients.",
+      "correspondence": "An integer n ≥ 1 is a natural number with 1 ≤ n. Integer remainder one is the source congruence. Fixed existence and uniqueness identify the universally bound normalized A with the OEIS series.",
+      "definitions": "A is an ordinary formal power series over the integers, a(n) is its degree-n coefficient, and x is the indeterminate X. The recursive helper composes with A from X.",
+      "hypotheses": "The source expansion has constant coefficient zero and linear coefficient one. The remaining premise is the equality of the third compositional iterate with the product of 1+x and the second iterate.",
+      "reviewer": "site-review-GR1EfqY26ssKyOdvzzyY3NhGwZzavQkrbW1AM9glR1A",
+      "scope": "This is the single conjecture in the archived OEIS entry. FORMULA (2) through (6), the inverse series, and the comparison with A067145 are stated relationships. The fixed TrureTuring proof is credited separately.",
+      "source_statement": "Paul D. Hanna’s OEIS A396102 COMMENTS line 202 asks for residue one modulo three at every positive index. FORMULA (1) gives the defining identity, and OFFSET and EXAMPLE fix the starting degree and normalization."
+    },
+    "dependencies": "The frozen target uses Mathlib power-series substitution. The fixed TrureTuring generating_equation and generating_unique support the source interpretation, and the candidate proof cites hanna_conjecture.",
+    "domains": "The series ring is ℤ[[x]], the coefficients are integers, and the index runs through the positive integers represented by natural numbers with a lower bound of one.",
+    "nonvacuity": "The fixed generating_equation gives a concrete integer formal series satisfying all three premises, and fixed generating_unique makes it the only such series. The admissible index range contains one.",
+    "preparer": "site-publication-7b594d2aebce0779e4aaa9317d545d053a385fca",
+    "reviewer": "site-review-GR1EfqY26ssKyOdvzzyY3NhGwZzavQkrbW1AM9glR1A",
+    "source_sha256": "bfa3c8554bfdec3818535ded0a39b50b110f52124f72fdd63d4f01eeeec3dbd0",
+    "target_digest": "c2d461443951220a97cec73f646f594dec6c673fbb91e0516d544c1486513db3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A396102, COMMENTS, “Conjecture: a(n) == 1 (mod 3) for n >= 1.” FORMULA (1) gives the defining identity. OFFSET and EXAMPLE give the starting index and the leading term x.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the congruence in OEIS A396102. TrureTuring’s cited Lean development establishes the normalized generating series and proves the congruence for every positive index.",
+    "revision": "7b594d2aebce0779e4aaa9317d545d053a385fca",
+    "sha256": "bfa3c8554bfdec3818535ded0a39b50b110f52124f72fdd63d4f01eeeec3dbd0"
+  },
+  "source_digest": "bfa3c8554bfdec3818535ded0a39b50b110f52124f72fdd63d4f01eeeec3dbd0",
+  "sources": {
+    "README.md": {
+      "sha256": "bfa3c8554bfdec3818535ded0a39b50b110f52124f72fdd63d4f01eeeec3dbd0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\nopen PowerSeries\n\n/-- Iterated composition of a formal series, starting with the identity series. -/\nnoncomputable def hannaA396102Iterate (A : PowerSeries ℤ) : ℕ → PowerSeries ℤ\n  | 0 => X\n  | j + 1 => (hannaA396102Iterate A j).subst A\n\n/-- Hanna's congruence for the normalized series in OEIS A396102. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    constantCoeff A = 0 →\n    coeff 1 A = 1 →\n    hannaA396102Iterate A 3 = (1 + X) * hannaA396102Iterate A 2 →\n    ∀ n : ℕ, 1 ≤ n → coeff n A % 3 = 1\n",
+    "state": "preparing",
+    "target_digest": "c2d461443951220a97cec73f646f594dec6c673fbb91e0516d544c1486513db3"
+  },
+  "target_id": "proposition"
+}
