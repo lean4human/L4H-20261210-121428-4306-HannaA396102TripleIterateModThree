@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The sum begins at degree one and therefore omits the constant coefficient. Degree zero is separately constrained and is outside the congruence conclusion.",
+      "clause": "integer-series",
+      "conclusion": "For every such series the final predicate concerns its integer coefficient at each positive degree. No analytic convergence condition enters the proposition.",
+      "definitions": "PowerSeries ℤ is the ordinary formal series ring over the integers. The coefficient of degree n identifies the sequence entry a(n) and X represents the indeterminate x.",
+      "dependencies": "Mathlib provides the formal series type, coefficients, and substitution. Fixed generating_unique explains why the universal binding preserves the scope of the named OEIS series.",
+      "hypotheses": "The positive-degree expansion enforces a zero constant term. A linear coefficient of one and the displayed composition equation complete the admissibility conditions.",
+      "nonvacuity": "At fixed TrureTuring lines 234–247, generatingSeries is an integer formal series and generating_equation supplies all the admissibility conditions.",
+      "quantifiers": "Every integer-coefficient formal series is considered subject to the normalization and equation premises. Uniqueness identifies its class of admissible series with the single series named in OEIS.",
+      "scope_and_credit": "The integer sequence and positive-degree expansion come from OEIS A396102, FORMULA line 243 and EXAMPLE line 271. The universal spelling in Lean preserves Hanna’s specific normalized series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero coefficient is fixed to zero and intentionally excluded from the mod-three claim. The degree-one coefficient is fixed to one and makes the first instance immediate.",
+      "clause": "normalization",
+      "conclusion": "The normalization is used before the congruence conclusion and in the uniqueness theorem identifying A with the canonical generatingSeries.",
+      "definitions": "constantCoeff A is the coefficient of x to the zeroth power, and coeff 1 A is the coefficient multiplying x in the ordinary generating series.",
+      "dependencies": "A zero constant term makes ordinary formal substitution by A admissible. The linear normalization is an explicit argument of upstream generating_unique.",
+      "hypotheses": "The constant and linear coefficients are exactly zero and one, respectively. The positive-degree expansion gives the first value and the leading term x gives the second.",
+      "nonvacuity": "The first two projections of generating_equation at lines 245–247 witness the two normalization conditions for the same canonical series that satisfies the equation.",
+      "quantifiers": "Both coefficient equalities are premises on the same arbitrarily bound A. They remain in force when the equation and the final index are introduced.",
+      "scope_and_credit": "The normalization follows from Hanna’s FORMULA expansion starting at one and his EXAMPLE expansion beginning with x. It does not add an unmotivated hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Count zero is the identity X and count one is A for a normalized series. Neither iterate count alters the lower bound on the independent coefficient index n.",
+      "clause": "composition",
+      "conclusion": "At counts two and three the recursive substitution denotes A(A(x)) and A(A(A(x))), the two nested expressions compared by the source identity.",
+      "definitions": "The starting series X is the identity for composition. In the successor clause, substitution by A appends one copy of A as the inner series.",
+      "dependencies": "The frozen helper uses Mathlib PowerSeries.subst. The fixed upstream archive Route and the use of iterate in the fixed Lean file give the same recursive interpretation.",
+      "hypotheses": "The interpretation as ordinary formal composition uses the explicit zero constant coefficient premise. The inner argument in each substitution is the same A.",
+      "nonvacuity": "The normalized generatingSeries supplied by generating_equation admits the two substitutions. Its equation supplies an actual instance of the iterated composition.",
+      "quantifiers": "The helper is defined for every integer formal series and every natural iterate count. The target uses the counts two and three for each normalized A.",
+      "scope_and_credit": "Hanna’s displayed parentheses denote formal composition in FORMULA (1). The helper records this operation only and does not equate composition with powers of A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-one coefficients of the two iterates match the displayed normalization. No division, finite cutoff, or alternate iteration count is introduced.",
+      "clause": "triple-iterate-identity",
+      "conclusion": "The equation selects the admissible series for which the congruence is asserted. Its role in Lean is the equation premise of the positive conjecture.",
+      "definitions": "The threefold substitution is on the left. On the right the series 1+X multiplies the twofold substitution by ordinary formal series multiplication.",
+      "dependencies": "The identity needs only the formal series product and compositional iteration. The prior proof applies uniqueness after matching the frozen helper with upstream iterate.",
+      "hypotheses": "The exact identity from OEIS FORMULA (1) is a premise together with the zero constant term and unit linear coefficient from the source normalization.",
+      "nonvacuity": "The last projection of generating_equation at fixed lines 245–247 supplies this identity. Fixed generating_unique at lines 263–266 identifies every normalized solution.",
+      "quantifiers": "For every normalized candidate A, the same series appears in both iterates, and equality is imposed before quantifying over the coefficient index.",
+      "scope_and_credit": "The source is Hanna’s OEIS A396102, FORMULA (1), also repeated after the displayed third iterate. The remaining FORMULA identities are asserted related material.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier includes n=1 and excludes n=0, as in COMMENTS and OFFSET. Negative integer coefficients remain within scope and have standard remainders modulo three.",
+      "clause": "positive-index-congruence",
+      "conclusion": "The frozen target asserts the positive residue-one claim with modulus exactly three. It neither bounds the index above nor changes the direction to a negation.",
+      "definitions": "The coefficient function returns an integer. With positive modulus three, its Euclidean remainder equals one exactly when the coefficient is congruent to one modulo three.",
+      "dependencies": "Fixed hanna_conjecture at lines 298–317 proves a n % 3 = 1. Fixed generating_unique and coeff_mk identify the coefficient of every admissible A with a n.",
+      "hypotheses": "The congruence concerns the same A satisfying all three preceding premises, with 1 ≤ n as the only additional restriction on the coefficient index.",
+      "nonvacuity": "The admissible series exists by generating_equation, and the positive indices are nonempty since n=1 is included. The theorem covers all such indices beyond the examples.",
+      "quantifiers": "Every positive integer index occurs. Quantifying over n in ℕ with 1 ≤ n is equivalent to quantifying over integers n with n ≥ 1.",
+      "scope_and_credit": "Paul D. Hanna states the conjecture in OEIS COMMENTS, line 202. TrureTuring receives credit for the fixed later proof cited by the candidate solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "636386a28643c907e6fa121caf64786f6e56d846fc7e0f4069bd8ccf7efeff59",
+  "repository": "lean4human/L4H-20261210-121428-4306-HannaA396102TripleIterateModThree",
+  "reviewer_operation": "site-review-GR1EfqY26ssKyOdvzzyY3NhGwZzavQkrbW1AM9glR1A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A396102 has one explicit conjecture in COMMENTS at line 202. The audit covers the integer formal series and coefficient indexing from FORMULA line 243, normalization from the same expansion and EXAMPLE line 271, the two iterates and product from FORMULA (1) at line 245, and the residue-one conclusion for all positive indices. OFFSET also starts at one. The comparison at line 200, asserted identities at lines 247–255, and related expansions and inverse series at lines 275–293 are stated information. No independent question occurs there or in the archive Falsifier, which gives a counterexample criterion for this same conjecture. Fixed existence and uniqueness identify all admissible series with the source series.",
+  "source_digest": "bfa3c8554bfdec3818535ded0a39b50b110f52124f72fdd63d4f01eeeec3dbd0",
+  "target_id": "proposition"
+}
